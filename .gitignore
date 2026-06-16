@@ -1,0 +1,6 @@
+venv/
+final_model_opencv_384/
+*.safetensors
+*.pyd
+*.dll
+*.lib
