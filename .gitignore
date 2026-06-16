@@ -4,3 +4,5 @@ final_model_opencv_384/
 *.pyd
 *.dll
 *.lib
+__pycache__/
+*.pyc
