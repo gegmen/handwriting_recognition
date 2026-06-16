@@ -1,28 +1,23 @@
-"""
-Расчёт метрик CER и WER с нормализацией текста
-"""
-
 from jiwer import cer, wer
 import pandas as pd
 from typing import List, Dict
 
 
 def normalize_text(text: str) -> str:
-    """Нормализация текста перед расчётом метрик"""
     if not text:
         return ""
-    text = text.strip()                    # убираем пробелы в начале и конце
-    text = " ".join(text.split())          # убираем множественные пробелы
-    text = text.lower()                    # приводим к нижнему регистру (по желанию)
+    text = text.strip()                    
+    text = " ".join(text.split())           
+    text = text.lower()                    
     return text
 
 
 def calculate_metrics(ground_truths: List[str], predictions: List[str]) -> Dict:
-    """Расчёт CER и WER"""
+
     if not ground_truths or not predictions:
         return {"CER": 0.0, "WER": 0.0, "samples": 0}
 
-    # Нормализуем все строки
+    
     gt_norm = [normalize_text(gt) for gt in ground_truths]
     pred_norm = [normalize_text(pred) for pred in predictions]
 
@@ -37,7 +32,6 @@ def calculate_metrics(ground_truths: List[str], predictions: List[str]) -> Dict:
 
 
 def create_results_table(ground_truths: List[str], predictions: List[str]) -> pd.DataFrame:
-    """Таблица сравнения"""
     data = []
     for i, (gt, pred) in enumerate(zip(ground_truths, predictions)):
         gt_norm = normalize_text(gt)
